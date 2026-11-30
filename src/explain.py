@@ -8,6 +8,7 @@ from typing import Any
 import numpy as np
 from sklearn.pipeline import Pipeline
 
+from src.i18n import label_name as localized_label, normalize_lang, t
 from src.preprocess import clean_text
 
 
@@ -25,20 +26,23 @@ class Explanation:
     probability: float
     contributions: list[FeatureContribution]
     summary: str
+    lang: str = "ru"
 
 
 def _direction(value: float) -> str:
     return "towards_phishing" if value > 0 else "towards_legitimate"
 
 
-def _summary(contributions: list[FeatureContribution], label_name: str) -> str:
+def _summary(contributions: list[FeatureContribution], label: str, lang: str) -> str:
     towards = [c.feature for c in contributions if c.direction == "towards_phishing"][:5]
     against = [c.feature for c in contributions if c.direction == "towards_legitimate"][:5]
-    parts = [f"Prediction: {label_name}."]
+    parts = [t(lang, "summary_pred").format(label=label)]
     if towards:
-        parts.append("Words pushing towards phishing/spam: " + ", ".join(f"'{w}'" for w in towards) + ".")
+        words = ", ".join(f"'{w}'" for w in towards)
+        parts.append(t(lang, "summary_towards").format(words=words))
     if against:
-        parts.append("Words pushing towards legitimate: " + ", ".join(f"'{w}'" for w in against) + ".")
+        words = ", ".join(f"'{w}'" for w in against)
+        parts.append(t(lang, "summary_against").format(words=words))
     return " ".join(parts)
 
 
@@ -48,6 +52,7 @@ def explain_message(
     top_k: int = 10,
     background_size: int = 64,
     background_texts: list[str] | None = None,
+    lang: str = "ru",
 ) -> Explanation:
     """Return top-K TF-IDF feature contributions for one message.
 
@@ -57,10 +62,11 @@ def explain_message(
     """
     from src.models import predict_label, predict_proba_positive
 
+    lang = normalize_lang(lang)
     cleaned = clean_text(text)
     proba = predict_proba_positive(pipeline, [text])[0]
     label = predict_label(pipeline, [text])[0]
-    label_name = "phishing/spam" if int(label) == 1 else "legitimate"
+    name = localized_label(lang, int(label))
 
     vectorizer = pipeline.named_steps["tfidf"]
     clf = pipeline.named_steps["clf"]
@@ -80,10 +86,11 @@ def explain_message(
 
     return Explanation(
         label=int(label),
-        label_name=label_name,
+        label_name=name,
         probability=float(proba),
         contributions=contributions,
-        summary=_summary(contributions, label_name),
+        summary=_summary(contributions, name, lang),
+        lang=lang,
     )
 
 

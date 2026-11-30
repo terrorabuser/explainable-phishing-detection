@@ -30,8 +30,10 @@ def test_train_predict_explain_on_sample():
     assert 0.0 <= metrics["accuracy"] <= 1.0
 
     msg = "URGENT: verify your bank account at http://evil.com or it will be closed"
-    expl = explain_message(msg, pipe, top_k=5)
-    assert expl.label in (0, 1)
-    assert 0.0 <= expl.probability <= 1.0
-    assert isinstance(expl.summary, str)
-    assert len(expl.contributions) >= 1
+    expl_ru = explain_message(msg, pipe, top_k=5, lang="ru")
+    expl_en = explain_message(msg, pipe, top_k=5, lang="en")
+    assert expl_ru.label in (0, 1)
+    assert 0.0 <= expl_ru.probability <= 1.0
+    assert "фишинг" in expl_ru.label_name or "легитим" in expl_ru.label_name
+    assert "phishing" in expl_en.label_name or "legitimate" in expl_en.label_name
+    assert len(expl_ru.contributions) >= 1

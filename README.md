@@ -19,10 +19,11 @@ python scripts/prepare_data.py
 python scripts/train.py
 python scripts/evaluate.py
 
-# 3) CLI-предсказание
+# 3) CLI-предсказание (язык UI по умолчанию — RU; --lang en для английского)
 python scripts/predict.py "URGENT: verify your account at http://secure-pay-update.com"
+python scripts/predict.py --lang en "URGENT: verify your account at http://secure-pay-update.com"
 
-# 4) Streamlit demo
+# 4) Streamlit demo (переключатель Русский / English в сайдбаре, по умолчанию RU)
 streamlit run app/streamlit_app.py
 ```
 
@@ -72,7 +73,14 @@ PYTHONPATH=. pytest -q
 - Metrics written to `reports/metrics.json`
 - Example explanations: `reports/explanation_examples.json`
 
+## UI language (RU / EN)
+
+- Streamlit: переключатель в сайдбаре, **по умолчанию русский**.
+- CLI: `--lang ru|en` (default `ru`).
+- Строки вынесены в `src/i18n.py`. Метки классов: «фишинг/спам» / «легитимное» и EN-эквиваленты.
+
 ## Notes / open choices
 
-- Корпус сейчас **английский SMS**. Email-phishing или RU-корпус можно подключить, заменив загрузчик данных.
+- Обучающий корпус пока **английский SMS** (решение Антона: UI bilingual, датасет EN не блокируем).
+- Email-phishing или RU-корпус — отдельный шаг; меняется загрузчик данных.
 - Демо рассчитано на локальный Streamlit; хостинг не обязателен.
