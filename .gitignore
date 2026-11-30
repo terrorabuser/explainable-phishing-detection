@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Model artifacts (regenerate via scripts/train.py — too large for git)
+models/*.joblib
+models/*.json
+!models/.gitkeep
+# Keep committed metrics/examples; ignore ad-hoc local figures except tracked ones
+reports/figures/*
+!reports/figures/.gitkeep
+!reports/figures/shap_example_bar.png
+
+# Large raw downloads (keep sample fixture)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Streamlit / notebooks
+.streamlit/secrets.toml
+.ipynb_checkpoints/
