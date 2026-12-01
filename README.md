@@ -42,6 +42,31 @@ pip install pytest
 PYTHONPATH=. pytest -q
 ```
 
+## Docker
+
+Образ сам готовит sample-данные и обучает Logistic Regression при сборке. Streamlit слушает порт **8501**.
+
+```bash
+# из корня проекта
+docker compose up --build
+```
+
+Откройте http://localhost:8501
+
+Полезные команды:
+
+```bash
+docker compose up --build -d   # фон
+docker compose logs -f         # логи
+docker compose down            # остановить
+```
+
+CLI внутри контейнера:
+
+```bash
+docker compose exec phishing-demo python scripts/predict.py "URGENT: verify your account"
+```
+
 ## Layout
 
 | Path | Role |
