@@ -1,0 +1,151 @@
+{
+  "examples": [
+    {
+      "text": "FreeMSG You have been awarded a FREE mini DIGITAL CAMERA, just reply SNAP to collect your prize! (quizclub Opt out? Stop 80122300p/wk SP:RWM Ph:08704050406)",
+      "true_label": 1,
+      "pred_label": 1,
+      "probability": 0.9815985478868975,
+      "summary": "Prediction: phishing/spam. Words pushing towards phishing/spam: 'phone', 'free', 'reply', 'stop', 'prize'.",
+      "top_features": [
+        {
+          "feature": "phone",
+          "value": 0.7791951493759299,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "free",
+          "value": 0.5243734133365419,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "reply",
+          "value": 0.5172257987545869,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "stop",
+          "value": 0.4278504099641003,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "prize",
+          "value": 0.30780507179364647,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "your",
+          "value": 0.29049055412583114,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "you have",
+          "value": 0.275518321928539,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "awarded",
+          "value": 0.23322527112924407,
+          "direction": "towards_phishing"
+        }
+      ]
+    },
+    {
+      "text": "FreeMsg: Fancy a flirt? Reply DATE now & join the UKs fastest growing mobile dating service. Msgs rcvd just 25p to optout txt stop to 83021. Reply DATE now!",
+      "true_label": 1,
+      "pred_label": 1,
+      "probability": 0.9607392698983784,
+      "summary": "Prediction: phishing/spam. Words pushing towards phishing/spam: 'reply', 'txt', 'mobile', 'stop', 'service'.",
+      "top_features": [
+        {
+          "feature": "reply",
+          "value": 0.7063667592559009,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "txt",
+          "value": 0.5735083276456405,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "mobile",
+          "value": 0.3568722694933317,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "stop",
+          "value": 0.3451018722473378,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "service",
+          "value": 0.32471489386646973,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "to",
+          "value": 0.30992894273582977,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "now",
+          "value": 0.30715029551348555,
+          "direction": "towards_phishing"
+        },
+        {
+          "feature": "stop to",
+          "value": 0.255562788525318,
+          "direction": "towards_phishing"
+        }
+      ]
+    },
+    {
+      "text": "Wake me up at  &lt;#&gt;  am morning:)",
+      "true_label": 0,
+      "pred_label": 0,
+      "probability": 0.020162380437590634,
+      "summary": "Prediction: legitimate. Words pushing towards legitimate: 'me', 'gt', 'lt', 'lt gt', 'at'.",
+      "top_features": [
+        {
+          "feature": "me",
+          "value": -0.3407467053188717,
+          "direction": "towards_legitimate"
+        },
+        {
+          "feature": "gt",
+          "value": -0.32145609142694687,
+          "direction": "towards_legitimate"
+        },
+        {
+          "feature": "lt",
+          "value": -0.31097366255175074,
+          "direction": "towards_legitimate"
+        },
+        {
+          "feature": "lt gt",
+          "value": -0.2792933637343236,
+          "direction": "towards_legitimate"
+        },
+        {
+          "feature": "at",
+          "value": -0.22445891329810533,
+          "direction": "towards_legitimate"
+        },
+        {
+          "feature": "am",
+          "value": -0.21732636884818415,
+          "direction": "towards_legitimate"
+        },
+        {
+          "feature": "up",
+          "value": -0.20833868979960143,
+          "direction": "towards_legitimate"
+        },
+        {
+          "feature": "morning",
+          "value": -0.1629965037574004,
+          "direction": "towards_legitimate"
+        }
+      ]
+    }
+  ]
+}

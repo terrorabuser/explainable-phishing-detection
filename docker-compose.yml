@@ -1,0 +1,15 @@
+services:
+  phishing-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: explainable-phishing-detection:latest
+    container_name: phishing-demo
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persist trained models across rebuilds of the container FS
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./data/processed:/app/data/processed
+    restart: unless-stopped

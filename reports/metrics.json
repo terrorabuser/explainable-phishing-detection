@@ -1,0 +1,108 @@
+{
+  "logistic": {
+    "accuracy": 0.9892183288409704,
+    "precision": 0.9724137931034482,
+    "recall": 0.9463087248322147,
+    "f1": 0.9591836734693877,
+    "confusion_matrix": [
+      [
+        960,
+        4
+      ],
+      [
+        8,
+        141
+      ]
+    ],
+    "classification_report": {
+      "ham": {
+        "precision": 0.9917355371900827,
+        "recall": 0.995850622406639,
+        "f1-score": 0.9937888198757764,
+        "support": 964.0
+      },
+      "spam": {
+        "precision": 0.9724137931034482,
+        "recall": 0.9463087248322147,
+        "f1-score": 0.9591836734693877,
+        "support": 149.0
+      },
+      "accuracy": 0.9892183288409704,
+      "macro avg": {
+        "precision": 0.9820746651467654,
+        "recall": 0.9710796736194269,
+        "f1-score": 0.9764862466725821,
+        "support": 1113.0
+      },
+      "weighted avg": {
+        "precision": 0.9891488886106502,
+        "recall": 0.9892183288409704,
+        "f1-score": 0.9891561452894764,
+        "support": 1113.0
+      }
+    },
+    "roc_auc": 0.9918335236291739,
+    "meta": {
+      "model_name": "logistic",
+      "dataset": "sms_spam_collection",
+      "random_seed": 42,
+      "n_train": 4449,
+      "n_features": 10000,
+      "positive_label": "spam",
+      "negative_label": "ham"
+    }
+  },
+  "random_forest": {
+    "accuracy": 0.9748427672955975,
+    "precision": 1.0,
+    "recall": 0.8120805369127517,
+    "f1": 0.8962962962962963,
+    "confusion_matrix": [
+      [
+        964,
+        0
+      ],
+      [
+        28,
+        121
+      ]
+    ],
+    "classification_report": {
+      "ham": {
+        "precision": 0.9717741935483871,
+        "recall": 1.0,
+        "f1-score": 0.9856850715746421,
+        "support": 964.0
+      },
+      "spam": {
+        "precision": 1.0,
+        "recall": 0.8120805369127517,
+        "f1-score": 0.8962962962962963,
+        "support": 149.0
+      },
+      "accuracy": 0.9748427672955975,
+      "macro avg": {
+        "precision": 0.9858870967741935,
+        "recall": 0.9060402684563759,
+        "f1-score": 0.9409906839354691,
+        "support": 1113.0
+      },
+      "weighted avg": {
+        "precision": 0.9755528504767703,
+        "recall": 0.9748427672955975,
+        "f1-score": 0.9737183801851781,
+        "support": 1113.0
+      }
+    },
+    "roc_auc": 0.9915341557826729,
+    "meta": {
+      "model_name": "random_forest",
+      "dataset": "sms_spam_collection",
+      "random_seed": 42,
+      "n_train": 4449,
+      "n_features": 10000,
+      "positive_label": "spam",
+      "negative_label": "ham"
+    }
+  }
+}
